@@ -1,6 +1,6 @@
 #EDA stands por Exploratory Data Analisis 
 
-import matplotlib as plt 
+import matplotlib.pyplot as plt 
 
 from config import figures_dir
 from data import load_data
@@ -19,15 +19,15 @@ def plot_class_distribution(df):
     fig, ax = plt.subplots(figsize = (4,3))
 
     #Colors and labels
-    bars = ax.bar(labels, counts.values, color = ["#F7F5F5", "#C00000"])
+    bars = ax.bar(labels, counts.values, color = ["#696767", "#C00000"])
     ax.set_yscale("log")
-    ax.set_ylim(top = counts.max()* 5)
-    ax.set_ylabel("Transactions (In log scale)")
+    ax.set_ylim(bottom = 1, top = counts.max()* 10)
+    ax.set_ylabel("Transactions (log scale)")
 
     #For exact count and percentege above each bar
 
     for bar, n in zip(bars, counts.values):
-        ax.text(bar.get_x() + bar.get_widht() / 2, n, f"{n:,}\n({n / len(df):.3%})",
+        ax.text(bar.get_x() + bar.get_width() / 2, n, f"{n:,}\n({n / len(df):.3%})",
                 ha="center", va = "bottom", fontsize = 10)
 
     #Naming and closing 
