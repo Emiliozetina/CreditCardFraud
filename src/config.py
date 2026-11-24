@@ -14,5 +14,5 @@ figures_dir = results_dir / "figures"
 
 #Split of the data used for testing
 
-test_size = 0.2
+TEST_SIZE = 0.2
 cv_folds = 5
