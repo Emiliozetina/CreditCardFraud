@@ -39,8 +39,8 @@ def plot_pr_curves(probas):
         ax.set_xlabel("Recall")
         ax.set_xlim(0,1)
         ax.set_ylim(0, 1.02)
-        ax.legend(fontsize = 6.5, loc = "lower left", 
-                  title="PR-AUC", title_fontsize=6.5)
+        ax.legend(fontsize = 7, loc = "lower left", 
+                  title="PR-AUC", title_fontsize=7)
 
     axes[0].set_ylabel("Precision")
     fig.tight_layout()
