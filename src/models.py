@@ -28,7 +28,9 @@ def make_preprocessor():
 #Return a untrained classifier by name
 #cost-sensitive learning via class weights
 def make_model(name, strategy, pos_weight = 1.0):
-    weight = "balanced" if strategy == "cost_sensitive" else None
+
+    cost = strategy == "cost_sensitive"
+    weight = "balanced" if cost else None
     if name == "LR":
         return LogisticRegression(max_iter=1000, class_weight= weight, random_state=Seed)
 
