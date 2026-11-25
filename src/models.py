@@ -4,6 +4,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import RobustScaler
 from imblearn.over_sampling import SMOTE
 from imblearn.under_sampling import RandomUnderSampler
+from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
 
 from config import Seed
 
@@ -12,6 +14,9 @@ Scaled_vals = ["Time", "Amount"]
 
 #Our strategies for the sampler 
 strategies = ["none", "cost_sensitive", "undersampling", "SMOTE" ] 
+
+#list od models used
+models = ["LR", "RF", "XGB"]
 
 
 #Scale time and amount, then pass the features without any changes 
@@ -22,10 +27,17 @@ def make_preprocessor():
 
 #Return a untrained classifier by name
 #cost-sensitive learning via class weights
-def make_model(name, strategy):
+def make_model(name, strategy, pos_weight = 1.0):
     weight = "balanced" if strategy == "cost_sensitive" else None
     if name == "LR":
         return LogisticRegression(max_iter=1000, class_weight= weight, random_state=Seed)
+
+    if name == "RF":
+        return RandomForestClassifier(class_weight=weight, n_jobs=-1, random_state= Seed)
+
+    if name == "XGB":
+        return XGBClassifier(scale_pos_weight = pos_weight if cost else 1.0, n_jobs = -1, random_state = Seed)
+    
     raise ValueError(f"Unknown model: {name}")
 
 #resampler for the strategy or none if it does not resample
@@ -38,7 +50,7 @@ def make_sampler(strategy):
 
 
 #Preprocessing, resampling and then classifier
-def build_pipeline(model_name, strategy = "none"):
+def build_pipeline(model_name, strategy = "none", pos_weight = 1.0):
 
     if strategy not in strategies: 
         raise ValueError("Error, not known {strategy}")
@@ -51,7 +63,7 @@ def build_pipeline(model_name, strategy = "none"):
 
     #resampling steps will go here in a bit 
 
-    steps.append(("model", make_model(model_name, strategy)))
+    steps.append(("model", make_model(model_name, strategy, pos_weight)))
     return Pipeline(steps)
 
 
@@ -61,6 +73,7 @@ def build_pipeline(model_name, strategy = "none"):
 #after that, it prints the standard deviation and the mean of the PR-AUC Score
 
 if __name__ == "__main__":
+    import time
     from sklearn.model_selection import StratifiedKFold, cross_val_predict
     from config import cv_folds
     from data import load_data, split_data
@@ -70,16 +83,30 @@ if __name__ == "__main__":
     x_train, x_test, y_train, y_test = split_data(df)
     cv = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state= Seed)
 
-    print(f"{'strategy':>15} {'thresh':>7} {'pr_auc':>7} {'recall':>7} "
-          f"{'prec':>7} {'f2':>7}")
+    #legitimate to fraud ratio, used by/for XGBoost
 
-    for strategy in strategies:
-        pipe = build_pipeline("LR", strategy)
-        oof_proba = cross_val_predict(pipe, x_train, y_train, cv = cv, method="predict_proba")[:, 1]
+    pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
+    print(f"scale_pos_weight for XGBoost: {pos_weight:.1f}")
 
-        t = tune_threshold(y_train, oof_proba)
-        m = compute_metrics(y_train, oof_proba, threshold= t)
-        print(f"{strategy:>15} {t:>7.3f} {m['pr_auc']:>7.3f} "
-              f"{m['recall']:>7.3f} {m['precision']:>7.3f} {m['f2']:>7.3f}")
+
+    print(f"{'model':>5} {'strategy':>15} {'thresh':>7} {'pr_auc':>7} {'recall':>7} "
+          f"{'prec':>7} {'f2':>7} {'time':>7}")
+
+    for model_name in models:
+        for strategy in strategies:
+            start = time.perf_counter()
+
+            pipe = build_pipeline(model_name, strategy, pos_weight)
+
+            oof_proba = cross_val_predict(pipe, x_train, y_train, cv = cv, method="predict_proba")[:, 1]
+
+            t = tune_threshold(y_train, oof_proba)
+            m = compute_metrics(y_train, oof_proba, threshold= t)
+
+            #Measure time it took from start to finish 
+            elapsed = time.perf_counter() - start
+
+            print(f" {model_name:>5} {strategy:>15} {t:>7.3f} {m['pr_auc']:>7.3f} "
+                f"{m['recall']:>7.3f} {m['precision']:>7.3f} {m['f2']:>7.3f} {elapsed:>6.1f}s", flush= True)
 
         
