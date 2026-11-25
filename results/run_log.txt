@@ -1,0 +1,14 @@
+Duplicates dropped: 1081
+  LR            none |recall 0.758 prec 0.818F2 0.769 PR-AUC 0.69027s
+  LR  cost_sensitive |recall 0.768 prec 0.839F2 0.782 PR-AUC 0.66047s
+  LR   undersampling |recall 0.758 prec 0.706F2 0.747 PR-AUC 0.6696s
+  LR           SMOTE |recall 0.768 prec 0.830F2 0.780 PR-AUC 0.65498s
+  RF            none |recall 0.758 prec 0.889F2 0.781 PR-AUC 0.8081805s
+  RF  cost_sensitive |recall 0.768 prec 0.912F2 0.793 PR-AUC 0.815765s
+  RF   undersampling |recall 0.758 prec 0.828F2 0.771 PR-AUC 0.70424s
+  RF           SMOTE |recall 0.779 prec 0.914F2 0.803 PR-AUC 0.8193366s
+ XGB            none |recall 0.779 prec 0.949F2 0.808 PR-AUC 0.832119s
+ XGB  cost_sensitive |recall 0.789 prec 0.904F2 0.810 PR-AUC 0.827128s
+ XGB   undersampling |recall 0.758 prec 0.621F2 0.726 PR-AUC 0.66735s
+ XGB           SMOTE |recall 0.779 prec 0.881F2 0.797 PR-AUC 0.814209s
+Finish/ended
