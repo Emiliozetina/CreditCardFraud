@@ -5,6 +5,8 @@ from pathlib import Path
 #Seed
 Seed = 42
 
+#hyperparameter configurations tried per combination 
+N_iter = 20
 
 #paths
 root = Path(__file__).resolve().parent.parent
