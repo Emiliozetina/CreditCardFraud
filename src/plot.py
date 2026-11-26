@@ -58,8 +58,8 @@ def plot_confusion_matrices(results):
             ax = axes[i,j]
             row = results[(results["model"]== model)
                           & (results["strategy"] == strategy)].iloc[0]
-            cm = np.array([[row["tn"], row["fp"]], 
-                           [row["fn"], row["tp"]]])
+            cm = np.array([[row["tp"], row["fn"]], 
+                           [row["fp"], row["tn"]]])
 
         #Color is the the share of each true class, text the raw counts 
 
@@ -72,8 +72,8 @@ def plot_confusion_matrices(results):
 
             ax.set_xticks([0,1])
             ax.set_yticks([0,1])
-            ax.set_xticklabels(["legit", "Fraud"] if i == 2 else [], fontsize = 7)
-            ax.set_yticklabels(["legit", "Fraud"] if j == 0 else [], fontsize = 7)
+            ax.set_xticklabels(["Legit", "Fraud"] if i == 2 else [], fontsize = 7)
+            ax.set_yticklabels(["Legit", "Fraud"] if j == 0 else [], fontsize = 7)
 
             if i == 0: 
                 ax.set_title(Strategy_names[strategy], fontsize = 8)
