@@ -68,7 +68,7 @@ def plot_confusion_matrices(results):
             for r in range(2):
                 for c in range(2):
                     ax.text(c, r, f"{cm[r,c]:,}", ha="center", va="center", fontsize=7,
-                            color="white" if cm_norm[r,c] < 0.5 else "black")
+                            color="white" if cm_norm[r,c] > 0.5 else "black")
 
             ax.set_xticks([0,1])
             ax.set_yticks([0,1])
