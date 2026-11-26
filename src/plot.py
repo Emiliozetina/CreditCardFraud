@@ -19,6 +19,9 @@ Strategy_style = {
     "SMOTE": ("#CE3F8D", "-.")
     }
 
+#markers
+Strategy_markers = {"none": "o", "cost_sensitive": "s", "undersampling": "^", "SMOTE": "D" }
+
 
 #One precision recall panel for each model, each curve represents a strategy
 #This is for the graphs used in the report 
@@ -72,8 +75,8 @@ def plot_confusion_matrices(results):
 
             ax.set_xticks([0,1])
             ax.set_yticks([0,1])
-            ax.set_xticklabels(["Legit", "Fraud"] if i == 2 else [], fontsize = 7)
-            ax.set_yticklabels(["Legit", "Fraud"] if j == 0 else [], fontsize = 7)
+            ax.set_xticklabels(["Fraud", "Legit"] if i == 2 else [], fontsize = 7)
+            ax.set_yticklabels(["Fraud", "Legit"] if j == 0 else [], fontsize = 7)
 
             if i == 0: 
                 ax.set_title(Strategy_names[strategy], fontsize = 8)
@@ -86,8 +89,43 @@ def plot_confusion_matrices(results):
     fig.savefig(figures_dir / "confusion_matrices.png", dpi = 300)
     plt.close(fig)
 
+#Training and prediction time of the final model
+#I'm not sure if this one works well 
 
 
+#Ola yo del futuro, esto es lo que tienes que cambiar okey gracias
+def plot_times(results):
+    fig, axes = plt.subplots(1,2, figsize=(7.2, 2.6))
+    panels = [("train_time_s", "Training time (s)", 0.01),
+              ("pred_time_s", "Prediction time (s)", 0.001)]
+
+    x = np.arange(len(models))
+    width = 0.2
+
+    for ax, (column, label, bottom) in zip(axes,panels):
+        for k, strategy in enumerate(strategies):
+            values = [results[(results["model"] == m) & (results["strategy"] == strategy)][column].iloc[0]
+                              for m in models]
+            color, _ = Strategy_style[strategy]
+
+            #off setting here so there no overlap 
+
+            ax.bar(x + (k - 1.5) * width, values, width, color=color, label=Strategy_names[strategy])
+
+        ax.set_yscale("log")
+        ax.set_ylim(bottom=bottom)
+        ax.grid(axis="y", linewidth=0.4, alpha=0.5)
+        ax.set_axisbelow(True)
+        ax.set_xticks(x)
+        #Weird formatting so there's no problem with label spacing 
+        ax.set_xticklabels([Model_names[m].replace(" ", "\n" ) for m in models], fontsize = 8)
+        ax.set_ylabel(label)
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol =4, fontsize = 7, frameon=False)
+    fig.tight_layout(rect = (0,0,1,0.9), w_pad =1.5)
+    fig.savefig(figures_dir/"times.png", dpi=300)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -96,5 +134,6 @@ if __name__ == "__main__":
     plot_pr_curves(probas)
     results = pd.read_csv(results_dir / "results_table.csv")
     plot_confusion_matrices(results)
+    plot_times(results)
     print("Saved to {figures_dir}")
 
