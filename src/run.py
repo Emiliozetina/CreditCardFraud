@@ -88,7 +88,7 @@ if __name__ == "__main__":
 
             print(f"{model_name:>4} {strategy:>15} |"
                   f"recall {row['recall']:.3f} prec {row['precision']:.3f}"
-                  f"F2 {row['f2']:.3f} PR-AUC {row['pr_auc']:.3f}"
+                  f"F2 {row['f2']:.3f} PR-AUC {row['pr_auc']:.3f} |"
                   f"{time.perf_counter()- start:.0f}s", flush=True)
 
     print("Finish/ended")
