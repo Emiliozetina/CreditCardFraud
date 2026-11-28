@@ -25,10 +25,10 @@ The ideal order to run the scripts in the project is as follows:
 3. plot.py 
 4. missed.py
 
-' -Eda handles the class distribution figure used on the paper.
-' -Run is the actual experiment which, in my case, it took around two hours and half to run on a M1 Macbook Pro with 16gb of RAM.
-' -Plot, as the name suggests, plots the figures based on the results from the run file 
-' -Missed was worked on after the confusion matrix as, from what's seen after running it, all combinations of the tested classifieres and strategies miss certain frauds.
+- Eda handles the class distribution figure used on the paper.
+- Run is the actual experiment which, in my case, it took around two hours and half to run on a M1 Macbook Pro with 16gb of RAM.
+- Plot, as the name suggests, plots the figures based on the results from the run file
+- Missed was worked on after the confusion matrix as, from what's seen after running it, all combinations of the tested classifieres and strategies miss certain frauds.
 
 ## Methods
 
