@@ -90,7 +90,6 @@ def plot_confusion_matrices(results):
     plt.close(fig)
 
 #Training and prediction time of the final model
-#I'm not sure if this one works well 
 def plot_times(results):
     fig, axes = plt.subplots(1,2, figsize=(7.2, 2.6))
     panels = [("train_time_s", "Training time (s)", 0.01),

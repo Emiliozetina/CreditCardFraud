@@ -63,8 +63,6 @@ def build_pipeline(model_name, strategy = "none", pos_weight = 1.0):
     if sampler is not None:
         steps.append(("sampler", sampler))
 
-    #resampling steps will go here in a bit 
-
     steps.append(("model", make_model(model_name, strategy, pos_weight)))
     return Pipeline(steps)
 
